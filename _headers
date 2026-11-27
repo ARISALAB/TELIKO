@@ -3,3 +3,9 @@
 
 /*.webmanifest
   Content-Type: application/manifest+json
+
+/app/*
+  X-Robots-Tag: noindex
+
+/cloud/*
+  X-Robots-Tag: noindex

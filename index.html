@@ -18,16 +18,16 @@
 <title>FinanceOS — Restaurant Finance Software | Offline, No Subscription</title>
 <meta name="description" content="Track daily revenue, expenses, suppliers and payroll for your restaurant. Works 100% offline. One-time payment €69 — no monthly fees, no cloud required. Available in 6 languages."/>
 <meta name="keywords" content="restaurant finance software, restaurant management app, cafe accounting, food cost tracking, restaurant POS alternative, restaurant expense tracker, payroll restaurant, offline restaurant software, restaurant revenue tracking, hospitality finance app"/>
-<meta name="author" content="FinanceOS"/>
+<meta name="author" content="AR Akron Services"/>
 <meta name="robots" content="index, follow"/>
-<link rel="canonical" href="https://gofinanceos.com/">
+<link rel="canonical" href="https://www.gofinanceos.com/">
 
 <!-- ── OPEN GRAPH (Facebook, LinkedIn) ── -->
 <meta property="og:type" content="website"/>
-<meta property="og:url" content="https://gofinanceos.com/"/>
+<meta property="og:url" content="https://www.gofinanceos.com/"/>
 <meta property="og:title" content="FinanceOS — Restaurant Finance Software | No Subscription"/>
 <meta property="og:description" content="Track revenue, expenses, suppliers and payroll in one offline-first app. Built for restaurants, cafes and hotels. €69 one-time — no monthly fees."/>
-<meta property="og:image" content="https://gofinanceos.com/og-image.png"/>
+<meta property="og:image" content="https://www.gofinanceos.com/og-image.png"/>
 <meta property="og:site_name" content="FinanceOS"/>
 <meta property="og:locale" content="en_GB"/>
 <meta property="og:locale:alternate" content="el_GR"/>
@@ -40,16 +40,12 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="FinanceOS — Restaurant Finance Software"/>
 <meta name="twitter:description" content="Track revenue, expenses & payroll for your restaurant. Works offline. €69 one-time, no subscription."/>
-<meta name="twitter:image" content="https://gofinanceos.com/og-image.png"/>
+<meta name="twitter:image" content="https://www.gofinanceos.com/og-image.png"/>
 
 <!-- ── MULTILINGUAL HREFLANG ── -->
-<link rel="alternate" hreflang="en" href="https://gofinanceos.com/"/>
-<link rel="alternate" hreflang="el" href="https://gofinanceos.com/?lang=el"/>
-<link rel="alternate" hreflang="es" href="https://gofinanceos.com/?lang=es"/>
-<link rel="alternate" hreflang="it" href="https://gofinanceos.com/?lang=it"/>
-<link rel="alternate" hreflang="fr" href="https://gofinanceos.com/?lang=fr"/>
-<link rel="alternate" hreflang="de" href="https://gofinanceos.com/?lang=de"/>
-<link rel="alternate" hreflang="x-default" href="https://gofinanceos.com/"/>
+<link rel="alternate" hreflang="en" href="https://www.gofinanceos.com/"/>
+<link rel="alternate" hreflang="el" href="https://www.gofinanceos.com/el/"/>
+<link rel="alternate" hreflang="x-default" href="https://www.gofinanceos.com/"/>
 
 <!-- ── STRUCTURED DATA (Google Rich Results) ── -->
 <script type="application/ld+json">
@@ -60,8 +56,8 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Windows, macOS, Linux, Web",
   "description": "Restaurant finance management software. Track daily revenue, expenses, suppliers and payroll. Works 100% offline. No subscription required.",
-  "url": "https://gofinanceos.com",
-  "screenshot": "https://gofinanceos.com/og-image.png",
+  "url": "https://www.gofinanceos.com",
+  "screenshot": "https://www.gofinanceos.com/og-image.png",
   "softwareVersion": "3.0",
   "offers": [
     {
@@ -79,11 +75,6 @@
       "description": "One-time payment, unlimited entries, all features"
     }
   ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "47"
-  },
   "featureList": [
     "Daily revenue tracking",
     "Expense management",
@@ -97,7 +88,9 @@
   ],
   "inLanguage": ["en", "el", "es", "it", "fr", "de"],
   "applicationSubCategory": "Restaurant Management",
-  "releaseNotes": "Offline-first restaurant finance management"
+  "releaseNotes": "Offline-first restaurant finance management",
+  "author": {"@id": "https://www.arakronservices.gr/#organization"},
+  "publisher": {"@id": "https://www.arakronservices.gr/#organization"}
 }
 </script>
 
@@ -146,14 +139,19 @@
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "FinanceOS",
-  "url": "https://gofinanceos.com",
-  "logo": "https://gofinanceos.com/favicon.svg",
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "email": "info@arakronservices.gr",
-    "contactType": "customer support"
-  }
+  "@id": "https://www.arakronservices.gr/#organization",
+  "name": "AR Akron Services",
+  "url": "https://www.arakronservices.gr/",
+  "logo": "https://www.gofinanceos.com/web-app-manifest-512x512.png",
+  "description": "Hospitality consultancy in Athens, Greece, with 25+ years of restaurant operations experience. Maker of FinanceOS and TableReserve.",
+  "address": {"@type": "PostalAddress", "addressLocality": "Athens", "addressCountry": "GR"},
+  "email": "info@arakronservices.gr",
+  "sameAs": [
+    "https://www.arakronservices.gr/",
+    "https://akron.lemonsqueezy.com/",
+    "https://www.youtube.com/@AkronServices",
+    "https://tablereserve.gr/"
+  ]
 }
 </script>
 
@@ -328,6 +326,15 @@ section{position:relative;z-index:1}
 .price-cta.ghost:hover{background:var(--surface2);box-shadow:none}
 .price-note{font-size:12px;color:var(--ink3);text-align:center;margin-top:12px}
 
+/* ─── MAKER ─── */
+.maker{padding:100px 0}
+.maker-wrap{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:start;max-width:920px;margin:0 auto;border-top:1px solid var(--border-hi);padding-top:48px}
+.maker-num{font-family:var(--head);font-size:120px;line-height:.9;font-weight:700;color:var(--teal)}
+.maker-num span{font-size:64px;vertical-align:top}
+.maker-title{font-family:var(--head);font-size:32px;line-height:1.2;margin:10px 0 18px;font-weight:600}
+.maker-text{color:var(--ink2);font-size:16px;line-height:1.75;max-width:600px}
+.maker-link{display:inline-block;margin-top:22px;color:var(--teal);text-decoration:none;font-weight:600;border-bottom:1px solid rgba(0,212,170,.4);padding-bottom:2px}
+@media(max-width:700px){.maker{padding:64px 0}.maker-wrap{grid-template-columns:1fr;gap:16px}.maker-num{font-size:84px}.maker-title{font-size:26px}}
 /* ─── TESTIMONIALS ─── */
 .testimonials{padding:100px 0}
 .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
@@ -799,37 +806,16 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border)}
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section class="testimonials">
+<!-- MAKER -->
+<section class="maker" id="maker">
   <div class="container">
-    <div class="reveal" style="text-align:center">
-      <div class="section-eyebrow" data-t="testi-eyebrow">What owners say</div>
-      <h2 class="section-title" data-t="testi-title">Trusted by restaurants</h2>
-    </div>
-    <div class="testi-grid" id="testi-grid">
-      <div class="testi-card reveal reveal-delay-1">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">"Finally an app that doesn't require an accounting degree. I close my daily cashier in 3 minutes and the reports go straight to my accountant."</p>
-        <div class="testi-author">
-          <div class="testi-avatar" style="background:linear-gradient(135deg,#00d4aa,#00b8ff)">MK</div>
-          <div><div class="testi-name">Michalis K.</div><div class="testi-role">Restaurant Owner · Athens</div></div>
-        </div>
-      </div>
-      <div class="testi-card reveal reveal-delay-2">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">"The Food Cost tracking alone saved me €400/month. I had no idea my FC was at 38% until I started using this. Now it's at 29%."</p>
-        <div class="testi-author">
-          <div class="testi-avatar" style="background:linear-gradient(135deg,#f59e0b,#ff4d6d)">SR</div>
-          <div><div class="testi-name">Sofia R.</div><div class="testi-role">Cafe Owner · Thessaloniki</div></div>
-        </div>
-      </div>
-      <div class="testi-card reveal reveal-delay-3">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">"Works offline — this was the dealbreaker for me. My internet is unreliable and every other app requires cloud. This one just works."</p>
-        <div class="testi-author">
-          <div class="testi-avatar" style="background:linear-gradient(135deg,#a855f7,#ec4899)">DL</div>
-          <div><div class="testi-name">Dimitris L.</div><div class="testi-role">Taverna Owner · Crete</div></div>
-        </div>
+    <div class="maker-wrap reveal">
+      <div class="maker-num">25<span>+</span></div>
+      <div>
+        <div class="section-eyebrow" data-t="maker-eyebrow">Who builds it</div>
+        <h2 class="maker-title" data-t="maker-title">Made by people who have closed the till at 2 a.m.</h2>
+        <p class="maker-text" data-t="maker-text">FinanceOS is built by AR Akron Services, a hospitality consultancy in Athens with more than 25 years of restaurant operations behind it: tavernas, seafood restaurants, cafés, openings and turnarounds. Every screen in the app comes from a real daily closing, a real supplier invoice and a real payroll week.</p>
+        <a class="maker-link" href="https://www.arakronservices.gr/" data-t="maker-link">About AR Akron Services →</a>
       </div>
     </div>
   </div>
@@ -936,8 +922,12 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border)}
       <div>
         <div class="footer-col-title">Contact</div>
         <a href="mailto:info@arakronservices.gr" class="footer-link">info@arakronservices.gr</a>
-        <a href="#" class="footer-link">Support</a>
-        <a href="#" class="footer-link">License Transfer</a>
+        <a href="mailto:info@arakronservices.gr?subject=FinanceOS%20support" class="footer-link">Support</a>
+        <a href="mailto:info@arakronservices.gr?subject=FinanceOS%20license%20transfer" class="footer-link">License Transfer</a>
+        <a href="https://www.arakronservices.gr/" class="footer-link">AR Akron Services</a>
+        <a href="/privacy.html" class="footer-link">Privacy</a>
+        <a href="/terms.html" class="footer-link">Terms</a>
+        <a href="/refund.html" class="footer-link">Refund policy</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1048,6 +1038,10 @@ if (window.location.search.includes('purchase=success')) {
 <script>
 const LT={
   el:{
+    'maker-eyebrow':'Ποιος το φτιάχνει',
+    'maker-title':'Φτιαγμένο από ανθρώπους που έχουν κλείσει ταμείο στις 2 τα ξημερώματα',
+    'maker-text':'Το FinanceOS το φτιάχνει η AR Akron Services, εταιρεία συμβούλων εστίασης στην Αθήνα με πάνω από 25 χρόνια λειτουργίας εστιατορίων: ταβέρνες, ψαροταβέρνες, καφέ, ανοίγματα και αναδιοργανώσεις. Κάθε οθόνη της εφαρμογής βγήκε από πραγματικό κλείσιμο ημέρας, πραγματικό τιμολόγιο προμηθευτή και πραγματική εβδομάδα μισθοδοσίας.',
+    'maker-link':'Για την AR Akron Services →',
     'nav-features':'Λειτουργίες','nav-how':'Πώς λειτουργεί','nav-pricing':'Τιμολόγηση','nav-faq':'Ερωτήσεις',
     'nav-cta':'Αγορά τώρα →',
     'hero-badge':'Για Εστιατόρια & Καφέ',
@@ -1099,6 +1093,10 @@ const LT={
     'faq-a1':'Ναι, εντελώς. Το FinanceOS είναι ένα αρχείο HTML που τρέχει στον browser σας. Μετά την αρχική ενεργοποίηση άδειας (απαιτεί internet μία φορά), λειτουργεί 100% offline. Τα δεδομένα σας αποθηκεύονται τοπικά στη συσκευή σας.'
   },
   en:{
+    'maker-eyebrow':'Who builds it',
+    'maker-title':'Made by people who have closed the till at 2 a.m.',
+    'maker-text':'FinanceOS is built by AR Akron Services, a hospitality consultancy in Athens with more than 25 years of restaurant operations behind it: tavernas, seafood restaurants, cafés, openings and turnarounds. Every screen in the app comes from a real daily closing, a real supplier invoice and a real payroll week.',
+    'maker-link':'About AR Akron Services →',
     'nav-features':'Features','nav-how':'How it works','nav-pricing':'Pricing','nav-faq':'FAQ',
     'nav-cta':'Buy Now →',
     'hero-badge':'Built for Restaurants & Cafes',
@@ -1150,6 +1148,10 @@ const LT={
     'faq-a1':'Yes, completely. FinanceOS is a single HTML file that runs in your browser. After the initial license activation (requires internet once), it works 100% offline. Your data is stored locally on your device.'
   },
   es:{
+    'maker-eyebrow':'Quién lo hace',
+    'maker-title':'Hecho por gente que ha cerrado caja a las 2 de la madrugada',
+    'maker-text':'FinanceOS lo desarrolla AR Akron Services, una consultora de hostelería en Atenas con más de 25 años gestionando restaurantes: tabernas, marisquerías, cafeterías, aperturas y reestructuraciones. Cada pantalla nace de un cierre de caja real, una factura de proveedor real y una semana de nóminas real.',
+    'maker-link':'Sobre AR Akron Services →',
     'nav-features':'Funciones','nav-how':'Cómo funciona','nav-pricing':'Precios','nav-faq':'FAQ',
     'nav-cta':'Comprar →',
     'hero-badge':'Para Restaurantes & Cafés',
@@ -1201,6 +1203,10 @@ const LT={
     'faq-a1':'Sí, completamente. FinanceOS es un único archivo HTML que funciona en tu navegador. Tras la activación inicial de la licencia (requiere internet una vez), funciona 100% sin conexión. Tus datos se almacenan localmente en tu dispositivo.'
   },
   it:{
+    'maker-eyebrow':'Chi lo realizza',
+    'maker-title':'Fatto da chi ha chiuso la cassa alle 2 di notte',
+    'maker-text':'FinanceOS è sviluppato da AR Akron Services, società di consulenza per la ristorazione ad Atene con oltre 25 anni di gestione di ristoranti: taverne, ristoranti di pesce, caffè, aperture e rilanci. Ogni schermata nasce da una chiusura di cassa reale, una fattura fornitore reale e una settimana di stipendi reale.',
+    'maker-link':'Chi è AR Akron Services →',
     'nav-features':'Funzioni','nav-how':'Come funziona','nav-pricing':'Prezzi','nav-faq':'FAQ',
     'nav-cta':'Acquista →',
     'hero-badge':'Per Ristoranti & Bar',
@@ -1252,6 +1258,10 @@ const LT={
     'faq-a1':'Sì, completamente. FinanceOS è un singolo file HTML che funziona nel browser. Dopo l\'attivazione iniziale della licenza (richiede internet una volta), funziona al 100% offline. I tuoi dati sono memorizzati localmente sul tuo dispositivo.'
   },
   fr:{
+    'maker-eyebrow':'Qui le fabrique',
+    'maker-title':'Conçu par des gens qui ont fermé la caisse à 2 h du matin',
+    'maker-text':'FinanceOS est développé par AR Akron Services, un cabinet de conseil en restauration à Athènes avec plus de 25 ans d\'exploitation de restaurants : tavernes, restaurants de poisson, cafés, ouvertures et redressements. Chaque écran vient d\'une vraie clôture de caisse, d\'une vraie facture fournisseur et d\'une vraie semaine de paie.',
+    'maker-link':'À propos d\'AR Akron Services →',
     'nav-features':'Fonctions','nav-how':'Comment ça marche','nav-pricing':'Tarifs','nav-faq':'FAQ',
     'nav-cta':'Acheter →',
     'hero-badge':'Pour Restaurants & Cafés',
@@ -1302,6 +1312,10 @@ const LT={
     'faq-a1':'Oui, complètement. FinanceOS est un fichier HTML unique qui fonctionne dans votre navigateur. Après l\'activation initiale de la licence (nécessite internet une fois), il fonctionne 100% hors ligne. Vos données sont stockées localement sur votre appareil.'
   },
   de:{
+    'maker-eyebrow':'Wer es baut',
+    'maker-title':'Gemacht von Leuten, die um 2 Uhr nachts die Kasse abgerechnet haben',
+    'maker-text':'FinanceOS wird von AR Akron Services entwickelt, einer Gastronomieberatung in Athen mit über 25 Jahren Restaurantbetrieb: Tavernen, Fischrestaurants, Cafés, Eröffnungen und Sanierungen. Jeder Bildschirm stammt aus einem echten Tagesabschluss, einer echten Lieferantenrechnung und einer echten Lohnwoche.',
+    'maker-link':'Über AR Akron Services →',
     'nav-features':'Funktionen','nav-how':'Wie es funktioniert','nav-pricing':'Preise','nav-faq':'FAQ',
     'nav-cta':'Kaufen →',
     'hero-badge':'Für Restaurants & Cafés',
@@ -1395,11 +1409,6 @@ const LC={
       {title:'Activate License',desc:'Enter your license key once. Set your business name, currency and language. Ready in under 2 minutes.'},
       {title:'Start Recording',desc:'Enter daily revenue and expenses. Reports, balance ledger and analytics update in real time automatically.'},
     ],
-    testimonials:[
-      {text:'"Finally an app that doesn\'t require an accounting degree. I close my daily cashier in 3 minutes and the reports go straight to my accountant."',name:'Michalis K.',role:'Restaurant Owner · Athens'},
-      {text:'"The Food Cost tracking alone saved me €400/month. I had no idea my FC was at 38% until I started using this. Now it\'s at 29%."',name:'Sofia R.',role:'Cafe Owner · Thessaloniki'},
-      {text:'"Works offline — this was the dealbreaker for me. My internet is unreliable and every other app requires cloud. This one just works."',name:'Dimitris L.',role:'Taverna Owner · Crete'},
-    ],
     faqs:[
       {q:'Does it work without internet?',a:'Yes, completely. FinanceOS is a single HTML file that runs in your browser. After the initial license activation (requires internet once), it works 100% offline. Your data is stored locally on your device.'},
       {q:'What happens to my data if I reinstall or change computers?',a:'Use the built-in Backup feature to export your data before changing computers. Use Restore to import everything back. For license transfers, contact us within a few hours.'},
@@ -1432,11 +1441,6 @@ const LC={
       {title:'Ενεργοποιήστε την Άδεια',desc:'Εισαγάγετε το κλειδί άδειας μία φορά. Ορίστε το όνομα επιχείρησης, νόμισμα και γλώσσα. Έτοιμο σε κάτω από 2 λεπτά.'},
       {title:'Ξεκινήστε Καταχώρηση',desc:'Εισαγάγετε ημερήσια έσοδα και έξοδα. Αναφορές, υπόλοιπο ταμείου και αναλύσεις ενημερώνονται σε πραγματικό χρόνο.'},
     ],
-    testimonials:[
-      {text:'"Επιτέλους μία εφαρμογή που δεν απαιτεί πτυχίο λογιστικής. Κλείνω το ημερήσιο ταμείο σε 3 λεπτά και οι αναφορές πηγαίνουν κατευθείαν στον λογιστή μου."',name:'Μιχάλης Κ.',role:'Ιδιοκτήτης Εστιατορίου · Αθήνα'},
-      {text:'"Η παρακολούθηση Food Cost μόνη της με έσωσε €400/μήνα. Δεν ήξερα ότι το FC μου ήταν στο 38%. Τώρα είναι στο 29%."',name:'Σοφία Ρ.',role:'Ιδιοκτήτρια Καφέ · Θεσσαλονίκη'},
-      {text:'"Λειτουργεί offline — αυτό ήταν το κριτήριο για μένα. Το internet μου είναι αναξιόπιστο και κάθε άλλη εφαρμογή απαιτεί cloud. Αυτή απλά λειτουργεί."',name:'Δημήτρης Λ.',role:'Ιδιοκτήτης Ταβέρνας · Κρήτη'},
-    ],
     faqs:[
       {q:'Λειτουργεί χωρίς internet;',a:'Ναι, εντελώς. Το FinanceOS είναι ένα αρχείο HTML που τρέχει στον browser σας. Μετά την αρχική ενεργοποίηση άδειας (απαιτεί internet μία φορά), λειτουργεί 100% offline.'},
       {q:'Τι γίνεται με τα δεδομένα μου αν αλλάξω υπολογιστή;',a:'Χρησιμοποιήστε τη λειτουργία Αντιγράφου Ασφαλείας για να εξάγετε τα δεδομένα σας πριν αλλάξετε υπολογιστή. Χρησιμοποιήστε Επαναφορά για να τα εισάγετε πίσω.'},
@@ -1463,11 +1467,6 @@ const LC={
       {title:'Abre & Empieza',desc:'Haz clic en "Prueba Gratis", la app se abre al instante en tu navegador. Sin cuenta, sin configuración.'},
       {title:'Activa la Licencia',desc:'Introduce tu clave de licencia una vez. Configura tu negocio, moneda e idioma. Listo en menos de 2 minutos.'},
       {title:'Empieza a Registrar',desc:'Introduce los ingresos y gastos diarios. Los informes y análisis se actualizan en tiempo real automáticamente.'},
-    ],
-    testimonials:[
-      {text:'"Por fin una app que no requiere un título en contabilidad. Cierro mi caja diaria en 3 minutos y los informes van directo a mi contable."',name:'Michalis K.',role:'Propietario de Restaurante · Atenas'},
-      {text:'"Solo el seguimiento del Food Cost me ahorró €400/mes. No sabía que mi FC estaba al 38%. Ahora está al 29%."',name:'Sofia R.',role:'Propietaria de Cafetería · Tesalónica'},
-      {text:'"Funciona sin conexión — este fue el factor decisivo para mí. Mi internet es poco fiable y todas las demás apps requieren nube."',name:'Dimitris L.',role:'Propietario de Taberna · Creta'},
     ],
     faqs:[
       {q:'¿Funciona sin internet?',a:'Sí, completamente. FinanceOS es un único archivo HTML que funciona en tu navegador. Tras la activación inicial de la licencia, funciona 100% sin conexión.'},
@@ -1496,11 +1495,6 @@ const LC={
       {title:'Attiva la Licenza',desc:'Inserisci la chiave di licenza una volta. Configura la tua attività, valuta e lingua. Pronto in meno di 2 minuti.'},
       {title:'Inizia a Registrare',desc:'Inserisci ricavi e spese giornalieri. Report e analisi si aggiornano in tempo reale automaticamente.'},
     ],
-    testimonials:[
-      {text:'"Finalmente un\'app che non richiede una laurea in contabilità. Chiudo la cassa giornaliera in 3 minuti e i report vanno direttamente al mio commercialista."',name:'Michalis K.',role:'Proprietario Ristorante · Atene'},
-      {text:'"Solo il monitoraggio del Food Cost mi ha salvato €400/mese. Non sapevo che il mio FC era al 38%. Ora è al 29%."',name:'Sofia R.',role:'Proprietaria Caffè · Salonicco'},
-      {text:'"Funziona offline — questo è stato il fattore decisivo per me. La mia connessione è inaffidabile e tutte le altre app richiedono il cloud."',name:'Dimitris L.',role:'Proprietario Taverna · Creta'},
-    ],
     faqs:[
       {q:'Funziona senza internet?',a:'Sì, completamente. FinanceOS è un singolo file HTML che funziona nel browser. Dopo l\'attivazione iniziale della licenza, funziona al 100% offline.'},
       {q:'Cosa succede ai miei dati se reinstallo o cambio computer?',a:'Usa la funzione Backup per esportare i dati prima di cambiare computer. Usa Ripristino per reimportarli.'},
@@ -1528,11 +1522,6 @@ const LC={
       {title:'Activez la Licence',desc:'Entrez votre clé de licence une fois. Configurez votre entreprise, devise et langue. Prêt en moins de 2 minutes.'},
       {title:'Commencez à Enregistrer',desc:'Entrez les revenus et dépenses quotidiens. Les rapports et analyses se mettent à jour en temps réel automatiquement.'},
     ],
-    testimonials:[
-      {text:'"Enfin une app qui ne nécessite pas de diplôme en comptabilité. Je ferme ma caisse quotidienne en 3 minutes et les rapports vont directement à mon comptable."',name:'Michalis K.',role:'Propriétaire de Restaurant · Athènes'},
-      {text:'"Le suivi du Food Cost seul m\'a économisé 400€/mois. Je ne savais pas que mon FC était à 38%. Maintenant il est à 29%."',name:'Sofia R.',role:'Propriétaire de Café · Thessalonique'},
-      {text:'"Fonctionne hors ligne — c\'était le critère décisif pour moi. Ma connexion est peu fiable et toutes les autres apps nécessitent le cloud."',name:'Dimitris L.',role:'Propriétaire de Taverne · Crète'},
-    ],
     faqs:[
       {q:'Fonctionne-t-il sans internet ?',a:'Oui, complètement. FinanceOS est un fichier HTML unique qui fonctionne dans votre navigateur. Après l\'activation initiale de la licence, il fonctionne 100% hors ligne.'},
       {q:'Que se passe-t-il avec mes données si je change d\'ordinateur ?',a:'Utilisez la fonction Sauvegarde pour exporter vos données avant de changer d\'ordinateur. Utilisez Restaurer pour les réimporter.'},
@@ -1559,11 +1548,6 @@ const LC={
       {title:'Öffnen & Starten',desc:'Klicke auf "Kostenlos testen", die App öffnet sich sofort im Browser. Kein Account, keine Einrichtung erforderlich.'},
       {title:'Lizenz Aktivieren',desc:'Gib deinen Lizenzschlüssel einmal ein. Richte Unternehmen, Währung und Sprache ein. In unter 2 Minuten bereit.'},
       {title:'Aufzeichnung Beginnen',desc:'Gib tägliche Einnahmen und Ausgaben ein. Berichte und Analysen werden automatisch in Echtzeit aktualisiert.'},
-    ],
-    testimonials:[
-      {text:'"Endlich eine App, die keinen Buchhaltungsabschluss erfordert. Ich schließe meine Tageskasse in 3 Minuten und die Berichte gehen direkt an meinen Buchhalter."',name:'Michalis K.',role:'Restaurantbesitzer · Athen'},
-      {text:'"Allein die Food Cost-Verfolgung hat mir 400€/Monat gespart. Ich wusste nicht, dass mein FC bei 38% lag. Jetzt ist es bei 29%."',name:'Sofia R.',role:'Café-Besitzerin · Thessaloniki'},
-      {text:'"Funktioniert offline — das war das entscheidende Kriterium für mich. Mein Internet ist unzuverlässig und alle anderen Apps erfordern die Cloud."',name:'Dimitris L.',role:'Taverne-Besitzer · Kreta'},
     ],
     faqs:[
       {q:'Funktioniert es ohne Internet?',a:'Ja, vollständig. FinanceOS ist eine einzelne HTML-Datei, die in deinem Browser läuft. Nach der ersten Lizenzaktivierung funktioniert es 100% offline.'},
@@ -1608,21 +1592,7 @@ function rebuildSections(l){
       <div class="step-desc">${s.desc}</div>
     </div>`).join('');
 
-  // Testimonials
-  const tg=document.getElementById('testi-grid');
-  if(tg)tg.innerHTML=C.testimonials.map((t,i)=>{
-    const colors=[['#00d4aa','#00b8ff'],['#f59e0b','#ff4d6d'],['#a855f7','#ec4899']];
-    const [c1,c2]=colors[i];
-    const init=t.name.split(' ').map(n=>n[0]).join('');
-    return`<div class="testi-card">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">${t.text}</p>
-      <div class="testi-author">
-        <div class="testi-avatar" style="background:linear-gradient(135deg,${c1},${c2})">${init}</div>
-        <div><div class="testi-name">${t.name}</div><div class="testi-role">${t.role}</div></div>
-      </div>
-    </div>`;
-  }).join('');
+
 
   // FAQ
   const fl=document.getElementById('faq-list');
@@ -1637,6 +1607,9 @@ function rebuildSections(l){
 }
 
 function setLandingLang(l){
+  const onEl=location.pathname.startsWith('/el');
+  if(l==='el'&&!onEl){location.href='/el/';return;}
+  if(l==='en'&&onEl){location.href='/';return;}
   currentLandingLang=l;
   const T=LT[l]||LT.en;
   document.querySelectorAll('[data-t]').forEach(el=>{
@@ -1662,8 +1635,10 @@ function setLandingLang(l){
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-  // Default to English
-  setLandingLang('en');
+  // Page language from <html lang>; ?lang=xx still works for old links
+  const q=new URLSearchParams(location.search).get('lang');
+  const base=document.documentElement.lang==='el'?'el':'en';
+  setLandingLang(q&&LT[q]?q:base);
 });
 </script>
 
