@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.gofinanceos.com/sitemap.xml
+Sitemap: https://gofinanceos.com/sitemap.xml

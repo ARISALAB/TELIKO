@@ -1,6 +1,6 @@
 {
-  "name": "FinanceOS",
-  "short_name": "FinanceOS",
+  "name": "GoFinanceOS",
+  "short_name": "GoFinanceOS",
   "description": "Restaurant Finance Management Software",
   "start_url": "/app/",
   "scope": "/",

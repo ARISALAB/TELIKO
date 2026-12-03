@@ -2,20 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://www.gofinanceos.com/</loc>
+    <loc>https://gofinanceos.com/</loc>
     <lastmod>2026-11-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.gofinanceos.com/"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://www.gofinanceos.com/el/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gofinanceos.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gofinanceos.com/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://gofinanceos.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gofinanceos.com/"/>
   </url>
   <url>
-    <loc>https://www.gofinanceos.com/el/</loc>
+    <loc>https://gofinanceos.com/el/</loc>
     <lastmod>2026-11-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.gofinanceos.com/"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://www.gofinanceos.com/el/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gofinanceos.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gofinanceos.com/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://gofinanceos.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gofinanceos.com/"/>
   </url>
-  <url><loc>https://www.gofinanceos.com/privacy.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.gofinanceos.com/terms.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.gofinanceos.com/refund.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://gofinanceos.com/privacy.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://gofinanceos.com/terms.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://gofinanceos.com/refund.html</loc><lastmod>2026-11-28</lastmod></url>
 </urlset>

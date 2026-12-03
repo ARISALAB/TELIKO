@@ -1,8 +1,9 @@
-# FinanceOS
+# GoFinanceOS
 
-> FinanceOS is offline-first finance software for restaurants, cafés, bars and hotels. It tracks daily revenue, expenses, suppliers, payroll and food cost in one app that runs in the browser and works 100% offline. One-time price €69, no subscription. Made by AR Akron Services, a hospitality consultancy in Athens, Greece.
+> GoFinanceOS (also listed as "FinanceOS for Restaurants") is offline-first finance software for restaurants, cafés, bars and hotels. It tracks daily revenue, expenses, suppliers, payroll and food cost in one app that runs in the browser and works 100% offline. One-time price €69, no subscription. Made by AR Akron Services, a hospitality consultancy in Athens, Greece.
 
 ## Key facts
+- Not related to other products that use the name FinanceOS (for example subscription apps for freelancers); GoFinanceOS is the restaurant app at gofinanceos.com
 - Who it is for: owners and managers of restaurants, tavernas, cafés, bars, hotels, delivery and catering businesses
 - What it does: daily revenue (cash and card/POS), expenses by category, supplier balances, payroll, food cost %, menu costing, goals and alerts, period comparison, PDF and Excel export for the accountant
 - How it works: runs in Chrome or Edge on Windows, macOS or Linux; data stays on the user's device; works offline after a one-time license activation
@@ -13,9 +14,9 @@
 - Contact: info@arakronservices.gr
 
 ## Pages
-- [FinanceOS (English)](https://www.gofinanceos.com/): product overview, features, pricing, FAQ
-- [FinanceOS (Ελληνικά)](https://www.gofinanceos.com/el/): η ίδια σελίδα στα ελληνικά
+- [GoFinanceOS (English)](https://gofinanceos.com/): product overview, features, pricing, FAQ
+- [GoFinanceOS (Ελληνικά)](https://gofinanceos.com/el/): η ίδια σελίδα στα ελληνικά
 - [Buy a license](https://akron.lemonsqueezy.com/checkout/buy/650aaa7d-0e2c-4129-8f08-b8c89e7d4b55)
-- [Privacy policy](https://www.gofinanceos.com/privacy.html)
-- [Terms](https://www.gofinanceos.com/terms.html)
-- [Refund policy](https://www.gofinanceos.com/refund.html)
+- [Privacy policy](https://gofinanceos.com/privacy.html)
+- [Terms](https://gofinanceos.com/terms.html)
+- [Refund policy](https://gofinanceos.com/refund.html)

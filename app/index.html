@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>FinanceOS — Business Management</title>
+<title>GoFinanceOS — Business Management</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -395,7 +395,7 @@ footer a{color:var(--accent);text-decoration:none}
   .page.active{display:block!important}
   /* Report header */
   .page.active::before{
-    content:'FinanceOS — Business Report';
+    content:'GoFinanceOS — Business Report';
     display:block;font-size:20pt;font-weight:800;
     color:#0a0b0f;margin-bottom:6pt;
   }
@@ -578,7 +578,7 @@ footer a{color:var(--accent);text-decoration:none}
     
     <!-- App Name -->
     <div style="text-align:center">
-      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;color:#f0f2f8;letter-spacing:-0.5px;margin-bottom:8px">FinanceOS</div>
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;color:#f0f2f8;letter-spacing:-0.5px;margin-bottom:8px">GoFinanceOS</div>
       <div style="font-size:12px;color:#5a637a;font-weight:500;letter-spacing:1px;text-transform:uppercase">Business Management</div>
     </div>
     
@@ -650,7 +650,7 @@ footer a{color:var(--accent);text-decoration:none}
 <div class="license-screen" id="license-screen" style="display:none">
   <div class="license-box">
     <div class="license-logo"><svg viewBox="0 0 20 20"><path d="M2 4h16v2H2V4zm0 5h12v2H2V9zm0 5h14v2H2v-2z"/></svg></div>
-    <div class="license-title">FinanceOS</div>
+    <div class="license-title">GoFinanceOS</div>
     <div class="license-sub">Enter your license key to activate the application,<br>or continue in Demo mode (3 entries limit).</div>
     <div id="license-demo-badge" style="display:none"><span class="demo-badge">⚠ DEMO MODE — 3 entry limit</span></div>
     <div class="license-input-wrap">
@@ -669,7 +669,7 @@ footer a{color:var(--accent);text-decoration:none}
 <div class="modal-overlay" id="modal-onboard">
   <div class="modal" style="max-width:480px">
     <div class="modal-title">
-      <span>Welcome to FinanceOS 👋</span>
+      <span>Welcome to GoFinanceOS 👋</span>
     </div>
     <div class="onboard-steps-bar">
       <div class="onboard-step-dot done" id="ob-dot-1"></div>
@@ -784,7 +784,7 @@ footer a{color:var(--accent);text-decoration:none}
       <svg viewBox="0 0 20 20"><path d="M2 4h16v2H2V4zm0 5h12v2H2V9zm0 5h14v2H2v-2z"/></svg>
     </div>
     <div class="nav-logo-text">
-      <span class="nav-logo-name">FinanceOS</span>
+      <span class="nav-logo-name">GoFinanceOS</span>
       <span class="nav-logo-tagline" id="logo-tagline">Business Intelligence</span>
     </div>
   </a>
@@ -2181,7 +2181,7 @@ footer a{color:var(--accent);text-decoration:none}
 
 </main>
 
-<footer>© 2025 FinanceOS &mdash; <span data-el="footer-text">Professional Business Management</span> &mdash; <span style="color:var(--accent);font-size:11px;font-weight:700">v3.1</span></footer>
+<footer>© 2025 GoFinanceOS &mdash; <span data-el="footer-text">Professional Business Management</span> &mdash; <span style="color:var(--accent);font-size:11px;font-weight:700">v3.1</span></footer>
 
 <!-- BOTTOM NAV -->
 <div class="bottom-nav">
@@ -4102,7 +4102,7 @@ function printSupplierTransactions(){
     </style>
   </head><body><div class="page">
     <div class="header">
-      <div><div class="logo">FinanceOS</div><div class="sub">Business Management</div></div>
+      <div><div class="logo">GoFinanceOS</div><div class="sub">Business Management</div></div>
       <div class="right">
         <div class="biz">${(lang==='el'?'Αναφορά Προμηθευτή':lang==='es'?'Informe Proveedor':lang==='it'?'Rapporto Fornitore':lang==='fr'?'Rapport Fournisseur':lang==='de'?'Lieferantenbericht':'Supplier Report')}</div>
         <div>${new Date().toLocaleDateString(lang==='el'?'el-GR':lang==='de'?'de-DE':lang==='fr'?'fr-FR':lang==='es'?'es-ES':lang==='it'?'it-IT':'en-GB')}</div>
@@ -4166,7 +4166,7 @@ function printSupplierTransactions(){
     </table>`:`<div style="text-align:center;padding:40px;color:#aaa;border:1px solid #e5e7eb">${(lang==='el'?'Δεν υπάρχουν συναλλαγές':lang==='es'?'Sin transacciones':lang==='it'?'Nessuna transazione':lang==='fr'?'Aucune transaction':lang==='de'?'Keine Transaktionen':'No transactions found')}</div>`}
 
     <div class="footer">
-      <span>FinanceOS — Business Management</span>
+      <span>GoFinanceOS — Business Management</span>
       <span>${(lang==='el'?'Εκτυπώθηκε':lang==='es'?'Impreso':lang==='it'?'Stampato':lang==='fr'?'Imprimé':lang==='de'?'Gedruckt':'Printed')}: ${new Date().toLocaleString(lang==='el'?'el-GR':lang==='de'?'de-DE':lang==='fr'?'fr-FR':lang==='es'?'es-ES':lang==='it'?'it-IT':'en-GB')}</span>
     </div>
   </div></body></html>`;
@@ -4964,7 +4964,7 @@ function exportToExcel(){
   }
 
   if(wb.SheetNames.length===0){notify((lang==='el'?'Επίλεξε τουλάχιστον μία ενότητα':lang==='es'?'Selecciona al menos una sección':lang==='it'?'Seleziona almeno una sezione':lang==='fr'?'Sélectionnez au moins une section':lang==='de'?'Mindestens einen Bereich auswählen':'Select at least one section'),'danger');return;}
-  const fname=`FinanceOS_Export_${today()}.xlsx`;
+  const fname=`GoFinanceOS_Export_${today()}.xlsx`;
   XLSX.writeFile(wb,fname);
   closeModal('modal-export');
   
@@ -4997,7 +4997,7 @@ function backupData(){
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
-  a.href=url;a.download=`FinanceOS_Backup_${today()}.json`;
+  a.href=url;a.download=`GoFinanceOS_Backup_${today()}.json`;
   document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},500);
   notify('Backup downloaded successfully');
@@ -5032,7 +5032,7 @@ function restoreData(event){
 // ── PDF GENERATION (HTML print window — full Greek support) ──
 function generatePDF(){
   const type=document.querySelector('input[name="pdf-type"]:checked').value;
-  const bizName=document.getElementById('pdf-business-name').value.trim()||'FinanceOS';
+  const bizName=document.getElementById('pdf-business-name').value.trim()||'GoFinanceOS';
   const dateFrom=document.getElementById('pdf-date-from').value;
   const dateTo=document.getElementById('pdf-date-to').value;
   const isEl=lang==='el';
@@ -5139,7 +5139,7 @@ function generatePDF(){
     const set=DB.creditPayments().filter(x=>x.date===d);
     const s=reportSummaryHTML(inc,exp,set);
     title=(lang==='el'?'Ημερήσια Αναφορά':lang==='es'?'Informe Diario':lang==='it'?'Rapporto Giornaliero':lang==='fr'?'Rapport Journalier':lang==='de'?'Tagesbericht':'Daily Report');
-    sub=dLabel;fname=`FinanceOS_Daily_${d}`;
+    sub=dLabel;fname=`GoFinanceOS_Daily_${d}`;
     const payL={Μετρητά:(lang==='el'?'Μετρητά':lang==='es'?'Efectivo':lang==='it'?'Contanti':lang==='fr'?'Espèces':lang==='de'?'Bargeld':'Cash'),Κάρτα:(lang==='el'?'Κάρτα':lang==='es'?'Tarjeta':lang==='it'?'Carta':lang==='fr'?'Carte':lang==='de'?'Karte':'Card'),'Επί Πιστώσει':(lang==='el'?'Επί Πιστώσει':lang==='es'?'A Crédito':lang==='it'?'A Credito':lang==='fr'?'À Crédit':lang==='de'?'Auf Kredit':'On Credit')};
     // Category breakdown for PDF
     const cats={};inc.forEach(r=>{const c=r.category||r.desc||'Other';cats[c]=(cats[c]||0)+(r.cash+r.card);});
@@ -5179,7 +5179,7 @@ function generatePDF(){
       from2=dateFrom||today().slice(0,8)+'01';to2=dateTo||today();
       title=(lang==='el'?'Αναφορά Περιόδου':lang==='es'?'Informe de Período':lang==='it'?'Rapporto Periodo':lang==='fr'?'Rapport de Période':lang==='de'?'Periodenbericht':'Period Report');sub=`${from2} → ${to2}`;
     }
-    fname=`FinanceOS_${type==='monthly'?'Monthly':'Period'}_${from2}`;
+    fname=`GoFinanceOS_${type==='monthly'?'Monthly':'Period'}_${from2}`;
     const inc=DB.income().filter(x=>x.date>=from2&&x.date<=to2);
     const exp=DB.expenses().filter(x=>x.date>=from2&&x.date<=to2);
     const set=DB.creditPayments().filter(x=>x.date>=from2&&x.date<=to2);
@@ -5218,7 +5218,7 @@ function generatePDF(){
 
   else if(type==='annual'){
     const yr=dateFrom?dateFrom.slice(0,4):new Date().getFullYear().toString();
-    title=(lang==='el'?'Ετήσια Αναφορά':lang==='es'?'Informe Anual':lang==='it'?'Rapporto Annuale':lang==='fr'?'Rapport Annuel':lang==='de'?'Jahresbericht':'Annual Report');sub=yr;fname=`FinanceOS_Annual_${yr}`;
+    title=(lang==='el'?'Ετήσια Αναφορά':lang==='es'?'Informe Anual':lang==='it'?'Rapporto Annuale':lang==='fr'?'Rapport Annuel':lang==='de'?'Jahresbericht':'Annual Report');sub=yr;fname=`GoFinanceOS_Annual_${yr}`;
     const inc=DB.income().filter(x=>x.date.startsWith(yr));
     const exp=DB.expenses().filter(x=>x.date.startsWith(yr));
     const set=DB.creditPayments().filter(x=>x.date.startsWith(yr));
@@ -5268,7 +5268,7 @@ function generatePDF(){
     <div class="page">
       <div class="header">
         <div class="header-left">
-          <div class="title">FinanceOS</div>
+          <div class="title">GoFinanceOS</div>
           <div class="sub">Business Management</div>
         </div>
         <div class="header-right">
@@ -5281,7 +5281,7 @@ function generatePDF(){
       <div class="report-sub">${sub}</div>
       ${body}
       <div class="footer">
-        <span>FinanceOS — Business Management</span>
+        <span>GoFinanceOS — Business Management</span>
         <span>${(lang==='el'?'Εκτυπώθηκε':lang==='es'?'Impreso':lang==='it'?'Stampato':lang==='fr'?'Imprimé':lang==='de'?'Gedruckt':'Printed')}: ${new Date().toLocaleString(lang==='el'?'el-GR':lang==='de'?'de-DE':lang==='fr'?'fr-FR':lang==='es'?'es-ES':lang==='it'?'it-IT':'en-GB')}</span>
       </div>
     </div>
@@ -5562,7 +5562,7 @@ function loadWeeklyPayroll(){
 let BIZ={name:'',license:'',mode:'',fingerprint:''}; // mode: 'active' | 'demo' | ''
 
 // ── IndexedDB for persistent license storage ──
-const IDB_NAME='FinanceOS',IDB_STORE='biz',IDB_KEY='config';
+const IDB_NAME='GoFinanceOS',IDB_STORE='biz',IDB_KEY='config';
 function idbSave(data){
   try{
     const req=indexedDB.open(IDB_NAME,1);
@@ -5824,7 +5824,7 @@ async function activateLicense(){
           BIZ.license=key;BIZ.mode='active';BIZ.fingerprint=getFingerprint();saveBIZ();
           document.getElementById('license-screen').style.display='none';
           removeDemoBanner();
-          notify('✓ License activated! Welcome to FinanceOS.');
+          notify('✓ License activated! Welcome to GoFinanceOS.');
           if(!BIZ.name)showOnboarding();
           return;
         }
@@ -5874,7 +5874,7 @@ async function activateLicense(){
     document.getElementById('license-screen').style.display='none';
     errEl.style.display='none';
     removeDemoBanner();
-    notify('✓ License activated! Welcome to FinanceOS.');
+    notify('✓ License activated! Welcome to GoFinanceOS.');
     
     // Google Analytics event
     if(typeof gtag==='function'){
@@ -5943,7 +5943,7 @@ function obStep(dir){
     updateCurrencyUI();
     updateBizUI();
     closeModal('modal-onboard');
-    notify('Setup complete! Welcome to FinanceOS 🎉');
+    notify('Setup complete! Welcome to GoFinanceOS 🎉');
     updateHomeStats();
     return;
   }
@@ -6231,9 +6231,9 @@ function printCreditReport(){
     </style>
   </head><body><div class="page">
     <div class="header">
-      <div><div class="logo">FinanceOS</div><div class="sub">Business Management</div></div>
+      <div><div class="logo">GoFinanceOS</div><div class="sub">Business Management</div></div>
       <div class="right">
-        <div class="biz">${BIZ.name||'FinanceOS'}</div>
+        <div class="biz">${BIZ.name||'GoFinanceOS'}</div>
         <div>${new Date().toLocaleDateString(lang==='el'?'el-GR':lang==='de'?'de-DE':lang==='fr'?'fr-FR':lang==='es'?'es-ES':lang==='it'?'it-IT':'en-GB')}</div>
       </div>
     </div>
@@ -6262,7 +6262,7 @@ function printCreditReport(){
       </tfoot>
     </table>
     <div class="footer">
-      <span>FinanceOS — Business Management</span>
+      <span>GoFinanceOS — Business Management</span>
       <span>${(lang==='el'?'Εκτυπώθηκε':lang==='es'?'Impreso':lang==='it'?'Stampato':lang==='fr'?'Imprimé':lang==='de'?'Gedruckt':'Printed')}: ${new Date().toLocaleString(lang==='el'?'el-GR':lang==='de'?'de-DE':lang==='fr'?'fr-FR':lang==='es'?'es-ES':lang==='it'?'it-IT':'en-GB')}</span>
     </div>
   </div></body></html>`;
@@ -7155,8 +7155,8 @@ function fcPDF(){
     .footer{margin-top:20px;padding-top:8px;border-top:1px solid #e5e7eb;font-size:7.5pt;color:#aaa;display:flex;justify-content:space-between}
     @page{margin:10mm;size:A4}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
   </style></head><body><div class="page">
-    <div class="header"><div><div class="logo">FinanceOS</div><div class="hs">Business Management</div></div>
-      <div class="right"><div class="biz">${E(BIZ.name||'FinanceOS')}</div><div>${new Date().toLocaleDateString(loc)}</div></div></div>
+    <div class="header"><div><div class="logo">GoFinanceOS</div><div class="hs">Business Management</div></div>
+      <div class="right"><div class="biz">${E(BIZ.name||'GoFinanceOS')}</div><div>${new Date().toLocaleDateString(loc)}</div></div></div>
     <div class="accent"></div>
     <div class="title">${E(f.name)}</div>
     <div class="sub">${E(ft('pdf-title'))} · ${E(ft('portions'))}: ${c.portions}${hasP?` · <span class="badge">${E(fcStatusLabel(c.status))}</span>`:''}</div>
@@ -7170,7 +7170,7 @@ function fcPDF(){
     </div>
     <table><thead><tr><th>${E(ft('th-ing'))}</th><th class="r">${E(ft('th-qty'))}</th><th class="r">${E(ft('th-buy'))}</th><th class="r">${E(ft('th-yield'))}</th><th class="r">${E(ft('th-unitcost'))}</th><th class="r">${E(ft('th-linecost'))}</th></tr></thead>
       <tbody>${rows}</tbody><tfoot>${foot}</tfoot></table>
-    <div class="footer"><span>FinanceOS — Business Management</span><span>${E(ft('printed'))}: ${new Date().toLocaleString(loc)}</span></div>
+    <div class="footer"><span>GoFinanceOS — Business Management</span><span>${E(ft('printed'))}: ${new Date().toLocaleString(loc)}</span></div>
   </div></body></html>`;
   const win=window.open('','_blank','width=850,height=1100');
   if(!win){notify(ft('pdf-popup'),'danger');return;}
@@ -7202,7 +7202,7 @@ function generatePayrollPDF(){
 
   const allPayroll=DB.payroll().filter(x=>x.date>=from&&x.date<=to);
   const emps=DB.employees().filter(e=>!empId||e.id===empId);
-  const bizName=BIZ.name||'FinanceOS';
+  const bizName=BIZ.name||'GoFinanceOS';
 
   if(!emps.length){notify('No employees found','danger');return;}
 
@@ -7240,7 +7240,7 @@ function generatePayrollPDF(){
       <div class="subtitle">Payroll Report &nbsp;·&nbsp; ${from} — ${to}</div>
     </div>
     <div style="text-align:right;font-size:11px;color:#666">
-      ${new Date().toLocaleDateString()}<br>FinanceOS
+      ${new Date().toLocaleDateString()}<br>GoFinanceOS
     </div>
   </div>`;
 
@@ -7340,7 +7340,7 @@ function openZReport(){
 
   const now=new Date();
   const timeStr=now.toLocaleTimeString(lang==='el'?'el-GR':'en-GB',{hour:'2-digit',minute:'2-digit'});
-  const bizName=BIZ.name||'FinanceOS';
+  const bizName=BIZ.name||'GoFinanceOS';
 
   document.getElementById('zreport-content').innerHTML=`
     <div id="zreport-print-area" style="font-family:var(--mono);font-size:13px;line-height:1.8">
@@ -7383,7 +7383,7 @@ function openZReport(){
       </div>
       <div style="text-align:center;font-size:10px;color:var(--ink3);margin-top:12px;border-top:1px solid var(--border);padding-top:10px">
         ${income.length} revenue entries · ${expenses.length} expense entries<br>
-        Generated by FinanceOS · ${d} ${timeStr}
+        Generated by GoFinanceOS · ${d} ${timeStr}
       </div>
     </div>`;
   openModal('modal-zreport');
@@ -7601,7 +7601,7 @@ function showWrongDeviceScreen(){
     </div>
     <div class="license-title" style="color:var(--danger)">Device Not Authorized</div>
     <div class="license-sub">This license key is registered to a different device.<br><br>
-      If you changed computers or reinstalled your browser, contact your FinanceOS provider to transfer your license.<br><br>
+      If you changed computers or reinstalled your browser, contact your GoFinanceOS provider to transfer your license.<br><br>
       <span style="font-size:11px;color:var(--ink3);font-family:var(--mono)">Device ID: ${getMachineId()}</span>
     </div>
     <div id="license-error" style="display:none;font-size:12px;color:var(--danger);margin-top:12px"></div>

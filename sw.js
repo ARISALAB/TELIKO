@@ -1,5 +1,5 @@
-// FinanceOS Service Worker
-const CACHE_NAME = 'financeos-v3.5';
+// GoFinanceOS Service Worker
+const CACHE_NAME = 'financeos-v3.6';
 const urlsToCache = [
   '/',
   '/app/',

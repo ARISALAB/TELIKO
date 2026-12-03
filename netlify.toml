@@ -15,6 +15,19 @@
   status = 200
 [[redirects]]
   from = "https://getfinanceos.netlify.app/*"
-  to = "https://www.gofinanceos.com/:splat"
+  to = "https://gofinanceos.com/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "https://www.gofinanceos.com/*"
+  to = "https://gofinanceos.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/"
+  to = "/el/"
+  status = 301
+  force = true
+  query = {lang = "el"}
