@@ -12,8 +12,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>GoFinanceOS — Business Management</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="/app/vendor/chart.umd.min.js"></script>
+<script src="/app/vendor/xlsx.full.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -3279,7 +3279,7 @@ function applyTranslations(){
 // ── DATA ──
 const DB={
   get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},
-  set(k,v){localStorage.setItem(k,JSON.stringify(v))},
+  set(k,v){localStorage.setItem(k,JSON.stringify(v));if(typeof abSchedule==='function')abSchedule();},
   income(){return this.get('fos_income')||[]},saveIncome(d){this.set('fos_income',d)},
   expenses(){return this.get('fos_expenses')||[]},saveExpenses(d){this.set('fos_expenses',d)},
   suppliers(){return this.get('fos_suppliers')||[]},saveSuppliers(d){this.set('fos_suppliers',d)},
@@ -4980,8 +4980,8 @@ function exportToExcel(){
 }
 
 // ── BACKUP & RESTORE ──
-function backupData(){
-  const payload={
+function buildBackupPayload(){
+  return {
     version:2,
     exportedAt:new Date().toISOString(),
     currency:CURRENCY,
@@ -4994,6 +4994,9 @@ function backupData(){
     dishes:DB.dishes(),
     ingredients:DB.ingredients(),
   };
+}
+function backupData(){
+  const payload=buildBackupPayload();
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
@@ -5703,28 +5706,17 @@ function fingerprintMatches(){
 }
 
 // ── LICENSE ──
-const MASTER_SECRET=0xF05A1234; // must match KeyGenerator
 const VALID_TYPES_LIC=['REST','CAF','HOT','FOS'];
-const CHARS_LIC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function isLSUUID(k){
-  // Lemon Squeezy UUID: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX (36 chars)
+  // Lemon Squeezy key: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX (36 chars)
   return /^[A-F0-9]{8}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{12}$/.test(k.toUpperCase().trim());
 }
 function isValidKey(k){
+  // Format only. The real check happens on the server (/api/license).
   if(!k)return false;
   const clean=k.toUpperCase().trim();
-  // Accept Lemon Squeezy UUID format directly
   if(isLSUUID(clean))return true;
-  // Also accept custom REST-XXXX-XXXX-XXXX format
-  const parts=clean.split('-');
-  if(parts.length!==4)return false;
-  const[type,g1,g2,g3]=parts;
-  if(!VALID_TYPES_LIC.includes(type))return false;
-  if(![g1,g2,g3].every(g=>g.length===4&&/^[A-Z0-9]+$/.test(g)))return false;
-  const allChars=g1+g2+g3.slice(0,3);
-  const checksum=allChars.split('').reduce((s,c)=>s+c.charCodeAt(0),0);
-  const expectedChk=CHARS_LIC[(checksum+MASTER_SECRET)%CHARS_LIC.length];
-  return g3[3]===expectedChk;
+  return /^(REST|CAF|HOT|FOS)-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(clean);
 }
 function isDemoLimited(){
   if(BIZ.mode==='active')return false;
@@ -5746,25 +5738,6 @@ function formatLicenseInput(el){
   el.value=v;
 }
 
-// ── SUPABASE CONFIG ──
-const SB_URL='https://frydjlifgcyywfliskkb.supabase.co';
-const SB_KEY='sb_publishable_FA6IuESx-TioUrKzQC3jpA_V0XjVPcp';
-
-async function sbFetch(path,opts={}){
-  const res=await fetch(SB_URL+path,{
-    ...opts,
-    headers:{
-      'apikey':SB_KEY,
-      'Authorization':'Bearer '+SB_KEY,
-      'Content-Type':'application/json',
-      'Prefer':'return=representation',
-      ...(opts.headers||{})
-    }
-  });
-  const data=await res.json().catch(()=>({}));
-  return{ok:res.ok,status:res.status,data};
-}
-
 function removeDemoBanner(){
   const b=document.getElementById('demo-banner');
   if(b)b.remove();
@@ -5773,129 +5746,64 @@ function removeDemoBanner(){
   if(badge)badge.style.display='none';
 }
 
+function licenseMsg(code){
+  const el=(typeof lang!=='undefined'&&lang==='el');
+  const M={
+    format: el?'Μη έγκυρη μορφή κωδικού. Αντίγραψε τον κωδικό από το email της Lemon Squeezy.':'Invalid key format. Copy the key from your Lemon Squeezy email.',
+    invalid:el?'Ο κωδικός δεν βρέθηκε. Έλεγξε ότι τον αντέγραψες σωστά ή γράψε στο info@arakronservices.gr':'Key not found. Check it was copied correctly or contact info@arakronservices.gr',
+    limit:  el?'Ο κωδικός έχει ήδη ενεργοποιηθεί στον μέγιστο αριθμό συσκευών. Για μεταφορά γράψε στο info@arakronservices.gr':'This key has reached its device limit. To transfer it, contact info@arakronservices.gr',
+    disabled:el?'Η άδεια έχει απενεργοποιηθεί. Γράψε στο info@arakronservices.gr':'This license has been disabled. Contact info@arakronservices.gr',
+    offline:el?'Για την πρώτη ενεργοποίηση χρειάζεται σύνδεση στο internet. Μετά η εφαρμογή δουλεύει χωρίς internet.':'The first activation needs an internet connection. After that the app works offline.',
+    upstream:el?'Ο έλεγχος δεν ολοκληρώθηκε. Δοκίμασε ξανά σε λίγο.':'Could not verify right now. Please try again in a moment.'
+  };
+  return M[code]||M.invalid;
+}
+
 async function activateLicense(){
-  const key=document.getElementById('license-key-input').value.trim().toUpperCase();
+  const input=document.getElementById('license-key-input');
+  const key=input.value.trim().toUpperCase();
   const errEl=document.getElementById('license-error');
   const btn=document.querySelector('#license-screen .btn-primary');
+  const showErr=code=>{
+    errEl.textContent=licenseMsg(code);errEl.style.display='block';
+    input.classList.add('error');setTimeout(()=>input.classList.remove('error'),400);
+  };
 
-  // 1. Format check
-  if(!isValidKey(key)){
-    errEl.textContent='Invalid key format. Expected REST-XXXX-XXXX-XXXX or Lemon Squeezy UUID.';
-    errEl.style.display='block';
-    document.getElementById('license-key-input').classList.add('error');
-    setTimeout(()=>document.getElementById('license-key-input').classList.remove('error'),400);
-    return;
-  }
+  if(!isValidKey(key)){showErr('format');return;}
 
-  // 2. Loading state
-  btn.textContent='Verifying…';btn.disabled=true;
+  const label=btn?btn.textContent:'';
+  if(btn){btn.textContent='…';btn.disabled=true;}
   errEl.style.display='none';
 
   try{
-    const machineId=getMachineId();
-    let record=null;
+    const res=await fetch('/api/license',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({key,instance:'GoFinanceOS '+getMachineId()})
+    });
+    const r=await res.json().catch(()=>({ok:false,code:'upstream'}));
+    if(!r.ok){showErr(r.code||'invalid');return;}
 
-    if(isLSUUID(key)){
-      // ── Lemon Squeezy UUID ──
-      // Try ls_order_id column first
-      let r=await sbFetch(`/rest/v1/licenses?ls_order_id=eq.${encodeURIComponent(key)}&select=*&limit=1`);
-      // Also try license_key column (in case stored directly)
-      if(!r.ok||!Array.isArray(r.data)||r.data.length===0){
-        r=await sbFetch(`/rest/v1/licenses?license_key=eq.${encodeURIComponent(key)}&select=*&limit=1`);
-      }
-      if(r.ok&&Array.isArray(r.data)&&r.data.length>0){
-        record=r.data[0];
-      } else {
-        // UUID not in Supabase yet — auto-register (first activation)
-        const ins=await sbFetch('/rest/v1/licenses',{
-          method:'POST',
-          body:JSON.stringify({
-            license_key:key,
-            ls_order_id:key,
-            is_active:true,
-            plan:'full',
-            created_at:new Date().toISOString()
-          })
-        });
-        if(ins.ok&&Array.isArray(ins.data)&&ins.data.length>0){
-          record=ins.data[0];
-        } else {
-          // Supabase insert failed — activate offline with UUID
-          BIZ.license=key;BIZ.mode='active';BIZ.fingerprint=getFingerprint();saveBIZ();
-          document.getElementById('license-screen').style.display='none';
-          removeDemoBanner();
-          notify('✓ License activated! Welcome to GoFinanceOS.');
-          if(!BIZ.name)showOnboarding();
-          return;
-        }
-      }
-    } else {
-      // ── Custom key REST-XXXX-XXXX-XXXX ──
-      const r=await sbFetch(`/rest/v1/licenses?license_key=eq.${encodeURIComponent(key)}&select=*&limit=1`);
-      if(!r.ok||!Array.isArray(r.data)||r.data.length===0){
-        errEl.textContent='Key not found. Contact support: info@arakronservices.gr';
-        errEl.style.display='block';
-        btn.textContent='Activate License';btn.disabled=false;
-        return;
-      }
-      record=r.data[0];
-    }
-
-    // 3. Check active
-    if(record&&!record.is_active){
-      errEl.textContent='This license has been deactivated. Contact: info@arakronservices.gr';
-      errEl.style.display='block';
-      btn.textContent='Activate License';btn.disabled=false;
-      return;
-    }
-
-    // 4. Machine binding
-    if(record&&record.machine_id&&record.machine_id!==machineId){
-      errEl.textContent='Key already active on another device. Contact support to transfer.';
-      errEl.style.display='block';
-      btn.textContent='Activate License';btn.disabled=false;
-      return;
-    }
-
-    // 5. Bind machine on first activation
-    if(record&&!record.machine_id){
-      await sbFetch(
-        `/rest/v1/licenses?license_key=eq.${encodeURIComponent(record.license_key||key)}`,
-        {method:'PATCH',body:JSON.stringify({machine_id:machineId,activated_at:new Date().toISOString()})}
-      );
-    }
-
-    // 6. Activate!
     BIZ.license=key;
+    BIZ.licenseSource=r.source||'';
+    BIZ.licenseInstance=r.instance||'';
+    BIZ.licenseActivatedAt=new Date().toISOString();
     BIZ.mode='active';
     BIZ.fingerprint=getFingerprint();
-    if(record&&record.business_name)BIZ.name=BIZ.name||record.business_name;
+    if(r.customer&&!BIZ.name)BIZ.name=r.customer;
     saveBIZ();
     document.getElementById('license-screen').style.display='none';
-    errEl.style.display='none';
     removeDemoBanner();
-    notify('✓ License activated! Welcome to GoFinanceOS.');
-    
-    // Google Analytics event
+    notify(lang==='el'?'✓ Η άδεια ενεργοποιήθηκε. Καλώς ήρθες στο GoFinanceOS.':'✓ License activated! Welcome to GoFinanceOS.');
     if(typeof gtag==='function'){
-      gtag('event', 'license_activated', {
-        'event_category': 'engagement',
-        'event_label': isLSUUID(key)?'lemon_squeezy':'custom_key'
-      });
+      gtag('event','license_activated',{event_category:'engagement',event_label:r.source||'unknown'});
     }
-    
     if(!BIZ.name)showOnboarding();
-
   }catch(e){
-    // Network error — allow offline if format valid
-    console.warn('License check failed, offline activation:',e);
-    BIZ.license=key;BIZ.mode='active';BIZ.fingerprint=getFingerprint();saveBIZ();
-    document.getElementById('license-screen').style.display='none';
-    removeDemoBanner();
-    notify('Activated offline. Connect internet for full verification.');
-    if(!BIZ.name)showOnboarding();
+    // No internet: never activate without a server check
+    showErr(navigator.onLine===false?'offline':'upstream');
   }finally{
-    if(btn){btn.textContent='Activate License';btn.disabled=false;}
+    if(btn){btn.textContent=label||'Activate License';btn.disabled=false;}
   }
 }
 
@@ -7412,6 +7320,17 @@ function updateBackupReminder(){
   const last=localStorage.getItem('fos_last_backup');
   const reminder=document.getElementById('backup-reminder');
   if(!reminder)return;
+  // Automatic folder backup is on and working: nothing to remind
+  if(AB_STATE==='ok'&&abDoneToday()){reminder.style.display='none';return;}
+  if(AB_STATE==='needs'){
+    const el=lang==='el';
+    reminder.style.display='block';
+    reminder.innerHTML=`<div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-xl);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div><div style="font-size:13px;font-weight:700;color:var(--ink)">${el?'Αυτόματο backup σε φάκελο':'Automatic folder backup'}</div>
+      <div style="font-size:11px;color:var(--ink3)">${el?'Ο browser ζητάει άδεια μία φορά σε κάθε άνοιγμα.':'Your browser asks for permission once per visit.'}</div></div>
+      <button class="btn btn-primary btn-sm" onclick="abResume()">${el?'Συνέχεια backup':'Continue backup'}</button></div>`;
+    return;
+  }
 
   const isEl=lang==='el';
   const title_lbl={el:'Αποθήκευσε τα δεδομένα σου',en:'Save your data',es:'Guarda tus datos',it:'Salva i tuoi dati',fr:'Sauvegardez vos données',de:'Daten speichern'};
@@ -7466,6 +7385,7 @@ function updateBackupReminder(){
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v14a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
           ${save_btn[lang]||save_btn.en}
         </button>
+        ${AB_STATE==='none'?`<button class="btn btn-secondary btn-sm" onclick="abSetup()">${lang==='el'?'Αυτόματο backup σε φάκελο':'Automatic folder backup'}</button>`:''}
         <button class="btn btn-secondary btn-sm" onclick="document.getElementById('restore-input').click()" style="gap:6px">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 12a9 9 0 109 9"/><polyline points="3 3 3 9 9 9"/></svg>
           ${restore_btn[lang]||restore_btn.en}
@@ -7483,6 +7403,93 @@ function updateBackupReminder(){
       </div>
     </div>
   </div>`;
+}
+
+// ── AUTOMATIC FOLDER BACKUP (Chrome / Edge) ──
+// One JSON file per day in a folder the user picks once. Keeps the last 30 days.
+var AB_STATE='unsupported'; // unsupported | none | needs | ok
+var _abTimer=null;
+const AB_KEEP_DAYS=30;
+function abSupported(){return typeof window.showDirectoryPicker==='function';}
+function abDoneToday(){return (localStorage.getItem('fos_auto_backup_day')||'')===today();}
+function abDB(){
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open('gofinanceos-fs',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('h');
+    r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);
+  });
+}
+async function abGetHandle(){
+  try{const db=await abDB();return await new Promise(res=>{const q=db.transaction('h').objectStore('h').get('dir');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);});}
+  catch(e){return null;}
+}
+async function abSetHandle(h){
+  const db=await abDB();
+  await new Promise(res=>{const tx=db.transaction('h','readwrite');tx.objectStore('h').put(h,'dir');tx.oncomplete=res;tx.onerror=res;});
+}
+async function abWrite(dir){
+  const name=`GoFinanceOS_Backup_${today()}.json`;
+  const fh=await dir.getFileHandle(name,{create:true});
+  const w=await fh.createWritable();
+  await w.write(JSON.stringify(buildBackupPayload(),null,2));
+  await w.close();
+  localStorage.setItem('fos_auto_backup_day',today());
+  localStorage.setItem('fos_last_backup',new Date().toISOString());
+  // remove files older than AB_KEEP_DAYS
+  try{
+    const limit=new Date(Date.now()-AB_KEEP_DAYS*864e5).toISOString().slice(0,10);
+    for await (const [n] of dir.entries()){
+      const m=/^GoFinanceOS_Backup_(\d{4}-\d{2}-\d{2})\.json$/.exec(n);
+      if(m&&m[1]<limit)await dir.removeEntry(n);
+    }
+  }catch(e){}
+}
+async function abRefreshState(){
+  if(!abSupported()){AB_STATE='unsupported';return;}
+  const dir=await abGetHandle();
+  if(!dir){AB_STATE='none';return;}
+  const p=await dir.queryPermission({mode:'readwrite'});
+  AB_STATE=p==='granted'?'ok':'needs';
+}
+async function abRun(){
+  const dir=await abGetHandle();
+  if(!dir)return false;
+  if(await dir.queryPermission({mode:'readwrite'})!=='granted'){AB_STATE='needs';return false;}
+  try{await abWrite(dir);AB_STATE='ok';return true;}
+  catch(e){console.warn('auto backup failed',e);AB_STATE='needs';return false;}
+}
+async function abSetup(){
+  if(!abSupported())return;
+  try{
+    const dir=await window.showDirectoryPicker({id:'gofinanceos-backup',mode:'readwrite'});
+    await abSetHandle(dir);
+    await abWrite(dir);
+    AB_STATE='ok';
+    notify(lang==='el'?'✅ Το αυτόματο backup ενεργοποιήθηκε. Κάθε μέρα αποθηκεύεται ένα αρχείο σε αυτόν τον φάκελο.':'✅ Automatic backup is on. One file per day is saved in this folder.');
+  }catch(e){if(e&&e.name!=='AbortError')notify(lang==='el'?'Δεν ήταν δυνατή η αποθήκευση στον φάκελο.':'Could not save to that folder.','danger');}
+  updateBackupReminder();
+}
+async function abResume(){
+  const dir=await abGetHandle();
+  if(!dir){abSetup();return;}
+  try{
+    if(await dir.requestPermission({mode:'readwrite'})==='granted'){
+      await abWrite(dir);AB_STATE='ok';
+      notify(lang==='el'?'✅ Backup αποθηκεύτηκε στον φάκελο.':'✅ Backup saved to your folder.');
+    }
+  }catch(e){}
+  updateBackupReminder();
+}
+// After any data change: write today's file (debounced), only if permission is already granted
+function abSchedule(){
+  if(AB_STATE!=='ok')return;
+  clearTimeout(_abTimer);
+  _abTimer=setTimeout(()=>{abRun();},4000);
+}
+async function abInit(){
+  await abRefreshState();
+  if(AB_STATE==='ok'&&!abDoneToday())await abRun();
+  if(currentPage==='home')updateBackupReminder();
 }
 
 // ── GOALS & ALERTS ──
@@ -7588,6 +7595,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
 
   nav('home');
+  abInit();
 });
 
 function showWrongDeviceScreen(){

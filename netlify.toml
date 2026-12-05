@@ -8,6 +8,12 @@
   to = "/app/index.html"
   status = 200
 
+# License activation (server-side check)
+[[redirects]]
+  from = "/api/license"
+  to = "/.netlify/functions/license"
+  status = 200
+
 # Paddle webhook endpoint
 [[redirects]]
   from = "/api/paddle-webhook"
