@@ -1,11 +1,13 @@
 // GoFinanceOS Service Worker
 // Pages: network first (updates arrive), cache when offline.
 // Libraries, icons, fonts: served from cache, refreshed in the background.
-const CACHE_NAME = 'gofinanceos-v4';
+const CACHE_NAME = 'gofinanceos-v5';
 const PRECACHE = [
   '/app/',
   '/app/vendor/chart.umd.min.js',
   '/app/vendor/xlsx.full.min.js',
+  '/app/v2.js',
+  '/app/v2.css',
   '/favicon.svg',
   '/favicon-96x96.png',
   '/apple-touch-icon.png'
